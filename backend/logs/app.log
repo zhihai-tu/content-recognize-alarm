@@ -1,0 +1,184 @@
+2026-01-13 14:39:26.016 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:39:26.016 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:39:26.017 | ERROR    | main:lifespan:40 - 数据库初始化失败: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:39:26.017 | ERROR    | main:lifespan:40 - 数据库初始化失败: (sqlite3.OperationalError) unable to open database file
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:39:26.018 | INFO     | main:_init_sensitive_words:103 - 已创建默认敏感词库: data/sensitive_words.json
+2026-01-13 14:39:26.018 | INFO     | main:_init_sensitive_words:103 - 已创建默认敏感词库: data/sensitive_words.json
+2026-01-13 14:39:26.018 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:39:26.018 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:39:26.019 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:39:26.019 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:39:26.019 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:39:26.019 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:40:05.027 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:40:05.027 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:40:05.480 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:40:05.480 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:40:05.481 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:40:05.481 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:40:05.481 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:40:05.481 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:40:05.508 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) no such table: tickets
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113D8EA9283', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u670d\\u52a1\\u95ee\\u9898", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u8206\\u60c5\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：产品问题, 法律风险, 严重问题, 恶意评价, 服务问题, 监管风险, 舆情风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:40:05.508 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) no such table: tickets
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113D8EA9283', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u670d\\u52a1\\u95ee\\u9898", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u8206\\u60c5\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：产品问题, 法律风险, 严重问题, 恶意评价, 服务问题, 监管风险, 舆情风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:40:42.784 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:40:42.784 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:40:42.785 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:40:42.785 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:40:42.785 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:40:42.785 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:40:42.792 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) no such table: tickets
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113D0E5960A', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u670d\\u52a1\\u95ee\\u9898", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u8206\\u60c5\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：产品问题, 法律风险, 严重问题, 恶意评价, 服务问题, 监管风险, 舆情风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:40:42.792 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) no such table: tickets
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113D0E5960A', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u670d\\u52a1\\u95ee\\u9898", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u8206\\u60c5\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：产品问题, 法律风险, 严重问题, 恶意评价, 服务问题, 监管风险, 舆情风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:41:28.055 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:41:28.055 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:41:29.095 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:41:29.095 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:41:29.129 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:41:29.130 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:41:29.130 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:41:46.699 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:41:46.699 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:41:47.663 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:41:47.663 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:41:47.665 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:01.323 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:01.323 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:02.347 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:02.347 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:02.349 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:02.350 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:02.350 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:16.704 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:16.704 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:17.657 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:17.657 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:17.659 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:43.656 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:43.656 | INFO     | main:lifespan:56 - 正在关闭应用...
+2026-01-13 14:42:44.628 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:44.628 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:42:44.630 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:43:25.697 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:43:25.697 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:43:26.004 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:43:26.004 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:43:26.005 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:43:26.005 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:43:26.005 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:43:26.005 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:43:26.029 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113860A7B1E', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:43:26.029 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113860A7B1E', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:43:58.682 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:43:58.682 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:43:58.683 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:43:58.683 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:43:58.683 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:43:58.683 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:43:58.687 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113A3247AE5', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:43:58.687 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113A3247AE5', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:44:13.507 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:44:13.507 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:44:13.508 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:44:13.508 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:44:13.508 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:44:13.508 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:44:13.511 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113455DE4DD', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:44:13.511 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK20260113455DE4DD', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:44:43.739 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:44:43.739 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:44:43.740 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:44:43.740 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:44:43.740 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:44:43.740 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:44:43.743 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK202601138E5475BB', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:44:43.743 | ERROR    | app.api.tickets:create_ticket:131 - 创建工单失败: (sqlite3.OperationalError) attempt to write a readonly database
+[SQL: INSERT INTO tickets (ticket_id, content, customer_name, customer_contact, risk_level, risk_score, sentiment_score, matched_keywords, keyword_categories, ai_analysis, ai_summary, entities, status, priority, assigned_to, handler_notes, resolved_at, alert_triggered, alert_sent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('TK202601138E5475BB', '我要投诉你们公司！产品是假货，准备找律师起诉，并向媒体曝光，已经联系了12315消协。这是欺诈行为，我要让所有人知道你们是骗子公司！', '张三', '13800138000', 'high', 100.0, -1.0, '[{"word": "\\u6b3a\\u8bc8", "category": "\\u4e25\\u91cd\\u95ee\\u9898", "severity": 9, "count": 1}, {"word": "\\u5047\\u8d27", "category": "\\u4ea7\\ ... (683 characters truncated) ... \u60c5\\u98ce\\u9669", "severity": 7, "count": 1}, {"word": "\\u6295\\u8bc9", "category": "\\u670d\\u52a1\\u95ee\\u9898", "severity": 5, "count": 1}]', '["\\u670d\\u52a1\\u95ee\\u9898", "\\u6076\\u610f\\u8bc4\\u4ef7", "\\u4e25\\u91cd\\u95ee\\u9898", "\\u8206\\u60c5\\u98ce\\u9669", "\\u76d1\\u7ba1\\u98ce\\u9669", "\\u4ea7\\u54c1\\u95ee\\u9898", "\\u6cd5\\u5f8b\\u98ce\\u9669"]', '检测到7个高风险关键词：欺诈, 假货, 起诉。 存在法律诉讼风险，客户可能采取法律手段维权。 存在舆情传播风险，可能通过媒体或社交平台曝光。 可能涉及监管部门介入，需要确保合规性。 涉及7个风险类别：服务问题, 恶意评价, 严重问题, 舆情风险, 监管风险, 产品问题, 法律风险。建议优先处理，避免事态升级。', '客户投诉涉及欺诈等问题，表达强烈不满，要求处理。', '{"persons": [], "organizations": [], "products": [], "locations": []}', 'pending', 1100, None, None, None, 0, None)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-01-13 14:46:36.339 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:46:36.339 | INFO     | main:lifespan:33 - 正在启动应用...
+2026-01-13 14:46:36.341 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:46:36.341 | INFO     | main:lifespan:38 - 数据库初始化成功
+2026-01-13 14:46:36.342 | INFO     | main:_init_sensitive_words:103 - 已创建默认敏感词库: data/sensitive_words.json
+2026-01-13 14:46:36.342 | INFO     | main:_init_sensitive_words:103 - 已创建默认敏感词库: data/sensitive_words.json
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:49 - 敏感内容识别与预警系统 v1.0.0 启动成功
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:50 - 环境: development
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:46:36.342 | INFO     | main:lifespan:51 - AI模型: OpenAI gpt-4
+2026-01-13 14:47:09.656 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:47:09.656 | INFO     | app.services.sensitive_detector:_load_sensitive_words:39 - 加载默认敏感词库: 29 个词
+2026-01-13 14:47:10.003 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:47:10.003 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:130 - OpenAI API错误: 401 - {"detail":"Invalid or expired token"}
+2026-01-13 14:47:10.004 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:47:10.004 | ERROR    | app.services.ai_analyzer:_analyze_with_openai:134 - OpenAI分析失败: API调用失败: 401
+2026-01-13 14:47:10.004 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:47:10.004 | ERROR    | app.services.ai_analyzer:analyze_content:56 - AI分析失败: API调用失败: 401
+2026-01-13 14:47:10.066 | INFO     | app.api.tickets:create_ticket:126 - 工单创建成功: TK202601136076E622, 风险等级: high, 风险分数: 100.0
+2026-01-13 14:47:10.066 | INFO     | app.api.tickets:create_ticket:126 - 工单创建成功: TK202601136076E622, 风险等级: high, 风险分数: 100.0

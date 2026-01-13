@@ -36,16 +36,16 @@ class Ticket(Base):
     # 处理信息
     assigned_to = Column(String(100))  # 分配给谁
     handler_notes = Column(Text)  # 处理人备注
-    resolved_at = Column(DateTime(timezone=True))
+    resolved_at = Column(DateTime)
     
     # 预警信息
     alert_triggered = Column(Boolean, default=False)
-    alert_sent_at = Column(DateTime(timezone=True))
+    alert_sent_at = Column(DateTime)
     alert_channels = Column(JSON)  # 预警发送的渠道
     
     # 时间戳
-    created_at = Column(DateTime(timezone=True), server_default=func.now(), index=True)
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    created_at = Column(DateTime, server_default=func.now(), index=True)
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
 
 class SensitiveWord(Base):
@@ -59,8 +59,8 @@ class SensitiveWord(Base):
     enabled = Column(Boolean, default=True)
     description = Column(Text)  # 描述
     
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+    created_at = Column(DateTime, server_default=func.now())
+    updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
 
 class AlertLog(Base):
@@ -79,10 +79,10 @@ class AlertLog(Base):
     # 发送状态
     sent = Column(Boolean, default=False)
     sent_to = Column(String(200))  # 接收人
-    sent_at = Column(DateTime(timezone=True))
+    sent_at = Column(DateTime)
     error_message = Column(Text)
     
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    created_at = Column(DateTime, server_default=func.now())
 
 
 class AnalysisHistory(Base):
@@ -101,4 +101,4 @@ class AnalysisHistory(Base):
     processing_time = Column(Float)  # 处理耗时（秒）
     model_used = Column(String(100))
     
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    created_at = Column(DateTime, server_default=func.now())

@@ -1,6 +1,7 @@
 from pydantic_settings import BaseSettings
 from typing import List
 import os
+import json
 
 
 class Settings(BaseSettings):
@@ -15,7 +16,17 @@ class Settings(BaseSettings):
     # API配置
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    CORS_ORIGINS: str = '["http://localhost:5173", "http://localhost:3000"]'
+    
+    @property
+    def cors_origins_list(self) -> List[str]:
+        """获取CORS列表"""
+        try:
+            if isinstance(self.CORS_ORIGINS, str):
+                return json.loads(self.CORS_ORIGINS)
+            return self.CORS_ORIGINS
+        except:
+            return ["http://localhost:5173", "http://localhost:3000"]
     
     # 数据库配置
     DATABASE_URL: str = "sqlite:///./data/app.db"

@@ -1,0 +1,118 @@
+{
+  "投诉": {
+    "category": "服务问题",
+    "severity": 5
+  },
+  "退款": {
+    "category": "服务问题",
+    "severity": 6
+  },
+  "欺诈": {
+    "category": "严重问题",
+    "severity": 9
+  },
+  "诈骗": {
+    "category": "严重问题",
+    "severity": 9
+  },
+  "起诉": {
+    "category": "法律风险",
+    "severity": 8
+  },
+  "律师": {
+    "category": "法律风险",
+    "severity": 7
+  },
+  "法院": {
+    "category": "法律风险",
+    "severity": 8
+  },
+  "曝光": {
+    "category": "舆情风险",
+    "severity": 8
+  },
+  "媒体": {
+    "category": "舆情风险",
+    "severity": 7
+  },
+  "记者": {
+    "category": "舆情风险",
+    "severity": 7
+  },
+  "新闻": {
+    "category": "舆情风险",
+    "severity": 7
+  },
+  "微博": {
+    "category": "舆情风险",
+    "severity": 6
+  },
+  "抖音": {
+    "category": "舆情风险",
+    "severity": 6
+  },
+  "消协": {
+    "category": "监管风险",
+    "severity": 8
+  },
+  "工商局": {
+    "category": "监管风险",
+    "severity": 8
+  },
+  "质监局": {
+    "category": "监管风险",
+    "severity": 8
+  },
+  "12315": {
+    "category": "监管风险",
+    "severity": 8
+  },
+  "黑心": {
+    "category": "恶意评价",
+    "severity": 7
+  },
+  "骗子": {
+    "category": "恶意评价",
+    "severity": 8
+  },
+  "垃圾": {
+    "category": "恶意评价",
+    "severity": 6
+  },
+  "差评": {
+    "category": "负面评价",
+    "severity": 5
+  },
+  "失望": {
+    "category": "负面情绪",
+    "severity": 4
+  },
+  "气愤": {
+    "category": "负面情绪",
+    "severity": 5
+  },
+  "愤怒": {
+    "category": "负面情绪",
+    "severity": 6
+  },
+  "维权": {
+    "category": "法律风险",
+    "severity": 7
+  },
+  "赔偿": {
+    "category": "服务问题",
+    "severity": 6
+  },
+  "假货": {
+    "category": "产品问题",
+    "severity": 8
+  },
+  "三无": {
+    "category": "产品问题",
+    "severity": 9
+  },
+  "过期": {
+    "category": "产品问题",
+    "severity": 7
+  }
+}
